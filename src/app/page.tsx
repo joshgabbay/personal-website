@@ -94,8 +94,15 @@ export default function Home() {
         <li>Milken Community School (Aug 2021 to Jun 2022)</li>
       </ul>
 
-      <h2>Publications</h2>
+      <h2>Publications and Presentations</h2>
       <ul>
+        <li>
+          <a href="https://gauchocast.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=fc46c003-b2ad-442b-a5bc-b440002fa310">
+            The Human Advantage: Why the Best AI Builders Won&rsquo;t Be
+            Engineers
+          </a>
+          , UCSB AI Symposium (May 2026)
+        </li>
         <li>
           <a href="https://drive.google.com/file/d/1YUI7OBbuigQidlAqLsOqlCDEYjUCHe9X/view?usp=sharing">
             Life with Tepezza
