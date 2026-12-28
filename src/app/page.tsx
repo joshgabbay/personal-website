@@ -8,9 +8,6 @@ export default function Home() {
     <main>
       <h1>Josh Gabbay</h1>
 
-      <p>
-        I study Economics and Accounting at UC Santa Barbara.
-      </p>
       <p>Calabasas, California.</p>
 
       <h2>Contact</h2>
