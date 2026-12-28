@@ -36,8 +36,7 @@ export default function Home() {
           <a href="https://ortegaeats.com">OrtegaEats</a>
         </li>
         <li>
-          <a href="https://payrun-kit.vercel.app">PayRun Kit</a>, a free
-          tax-payment tracker and form filler for small accounting firms
+          <a href="https://payrun-kit.vercel.app">PayRun Kit</a>
         </li>
       </ul>
 
