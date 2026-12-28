@@ -1,6 +1,7 @@
 // Plain home page. The old immersive version is kept in src/components/ImmersiveHome.tsx.
 // Experience, education and awards come from Josh's LinkedIn
 // (experience re-read from the live profile 2026-11-16), in his own wording.
+import Sticker from "@/components/Sticker";
 import { MEET_URL } from "./meet/booking";
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
         </li>
         <li>
           <a href="https://nasa-suits.vercel.app">NASA SUITS</a> (Dec 2026)
+          <Sticker name="rocket" at="end" tilt={-6} />
         </li>
         <li>
           <a href="https://payrun-kit.vercel.app">PayRun Kit</a> (Nov 2026)
@@ -59,8 +61,10 @@ export default function Home() {
           Accounting Intern,{" "}
           <a href="https://www.boring-stuff.com/">Boring Stuff</a> (Jul 2026
           to present)
+          <Sticker name="boring-stuff" at="end" size={44} tilt={10} />
         </li>
         <li>
+          <Sticker name="good-story" at="start" size={42} tilt={-5} />
           Intern, <a href="https://www.itsgoodstory.com/">Good Story Studios</a>{" "}
           (Jul 2026 to present)
         </li>
@@ -84,6 +88,7 @@ export default function Home() {
           Sales Representative,{" "}
           <a href="https://www.abercrombie.com/">Abercrombie &amp; Fitch</a>{" "}
           (Mar 2024 to May 2025)
+          <Sticker name="abercrombie" at="end" size={40} tilt={9} />
         </li>
         <li>
           Research Assistant, <a href="https://thrivehealthiv.com/">Thrive Health</a>{" "}
@@ -94,6 +99,7 @@ export default function Home() {
       <h2>Education</h2>
       <ul>
         <li>
+          <Sticker name="ucsb" at="start" size={46} tilt={-8} />
           UC Santa Barbara, BA in Economics and Accounting (Sep 2025 to Jun
           2029)
         </li>
@@ -121,7 +127,10 @@ export default function Home() {
       <h2>Honors</h2>
       <ul>
         <li>Valedictorian, Calabasas High School (Jun 2025)</li>
-        <li>CIF Male Student Athlete of the Year (May 2025)</li>
+        <li>
+          CIF Male Student Athlete of the Year (May 2025)
+          <Sticker name="swimmer" at="end" size={54} tilt={-6} />
+        </li>
         <li>California State Seal of Civic Engagement (May 2025)</li>
         <li>Citizens of the Year Award, City of Calabasas (Nov 2023)</li>
       </ul>
