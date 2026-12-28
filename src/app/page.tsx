@@ -45,6 +45,10 @@ export default function Home() {
       <h2>Experience</h2>
       <ul>
         <li>
+          Co-Founder, <a href="https://lexir.ai/">Lexir</a> (Aug 2026 to
+          present)
+        </li>
+        <li>
           Accounting Intern,{" "}
           <a href="https://www.boring-stuff.com/">Boring Stuff</a> (Jul 2026
           to present)
@@ -52,10 +56,6 @@ export default function Home() {
         <li>
           Intern, <a href="https://www.itsgoodstory.com/">Good Story Studios</a>{" "}
           (Jul 2026 to present)
-        </li>
-        <li>
-          Co-Founder, <a href="https://lexir.ai/">Lexir</a> (Aug 2026 to
-          present)
         </li>
         <li>
           Founder, <a href="https://calabasasguards.com">Calabasas Guards</a>{" "}
