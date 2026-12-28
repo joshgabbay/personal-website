@@ -37,6 +37,9 @@ export default function Home() {
         <li>
           <a href="https://payrun-kit.vercel.app">PayRun Kit</a>
         </li>
+        <li>
+          <a href="https://nasa-suits.vercel.app">NASA SUITS</a>
+        </li>
       </ul>
 
       <h2>Experience</h2>
