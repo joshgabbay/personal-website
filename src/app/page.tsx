@@ -29,6 +29,9 @@ export default function Home() {
       <h2>Projects</h2>
       <ul>
         <li>
+          <a href="https://concept-first.vercel.app">Concept First</a> (Dec 2026)
+        </li>
+        <li>
           <a href="https://nasa-suits.vercel.app">NASA SUITS</a> (Dec 2026)
         </li>
         <li>
