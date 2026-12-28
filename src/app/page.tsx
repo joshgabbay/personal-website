@@ -36,7 +36,8 @@ export default function Home() {
           <a href="https://ortegaeats.com">OrtegaEats</a>
         </li>
         <li>
-          PayRun, a tax-payment tracker and form filler for small accounting
+          <a href="https://github.com/joshgabbay/payrun-kit">PayRun Kit</a>, an
+          open-source tax-payment tracker and form filler for small accounting
           firms
         </li>
       </ul>
