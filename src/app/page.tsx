@@ -35,6 +35,10 @@ export default function Home() {
           <a href="https://payrun-kit.vercel.app">PayRun Kit</a> (Nov 2026)
         </li>
         <li>
+          <a href="https://course-manager-delta.vercel.app">Course Manager</a>{" "}
+          (Oct 2026)
+        </li>
+        <li>
           <a href="https://ortegaeats.com">OrtegaEats</a> (Apr 2026)
         </li>
         <li>
