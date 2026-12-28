@@ -29,16 +29,16 @@ export default function Home() {
       <h2>Projects</h2>
       <ul>
         <li>
-          <a href="https://subleaseiv.com">Sublease IV</a> (Mar 2026)
-        </li>
-        <li>
-          <a href="https://ortegaeats.com">OrtegaEats</a> (Apr 2026)
+          <a href="https://nasa-suits.vercel.app">NASA SUITS</a> (Dec 2026)
         </li>
         <li>
           <a href="https://payrun-kit.vercel.app">PayRun Kit</a> (Nov 2026)
         </li>
         <li>
-          <a href="https://nasa-suits.vercel.app">NASA SUITS</a> (Dec 2026)
+          <a href="https://ortegaeats.com">OrtegaEats</a> (Apr 2026)
+        </li>
+        <li>
+          <a href="https://subleaseiv.com">Sublease IV</a> (Mar 2026)
         </li>
       </ul>
 
