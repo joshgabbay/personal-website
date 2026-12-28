@@ -42,6 +42,9 @@ export default function Home() {
           (Oct 2026)
         </li>
         <li>
+          <a href="https://deal-clerk-demo.vercel.app">Deal Clerk</a> (Aug 2026)
+        </li>
+        <li>
           <a href="https://ortegaeats.com">OrtegaEats</a> (Apr 2026)
         </li>
         <li>
