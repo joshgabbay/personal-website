@@ -1,15 +1,20 @@
 // Plain home page. The old immersive version is kept in src/components/ImmersiveHome.tsx.
 // Experience, education and awards come from Josh's LinkedIn
 // (experience re-read from the live profile 2026-11-16), in his own wording.
+import { currentCity } from "@/lib/city";
 import Sticker from "@/components/Sticker";
 import { MEET_URL } from "./meet/booking";
 
-export default function Home() {
+// Also refreshed the moment the phone reports a new city (see api/city).
+export const revalidate = 3600;
+
+export default async function Home() {
+  const city = await currentCity();
   return (
     <main>
       <h1>Josh Gabbay</h1>
 
-      <p>Calabasas, California.</p>
+      <p>Currently in {city}</p>
 
       <h2>Contact</h2>
       <ul>
