@@ -21,12 +21,49 @@ const STATES: Record<string, string> = {
 };
 const STATE_NAMES = Object.values(STATES);
 
-// Small places shown as the city people know.
-const NEARBY: Record<string, string> = {
-  "Isla Vista, California": "Santa Barbara, California",
-  "Goleta, California": "Santa Barbara, California",
-  "Hidden Hills, California": "Calabasas, California",
-  "Agoura Hills, California": "Calabasas, California",
+// Apple calls all of these "Los Angeles" (and Isla Vista "Goleta"), so the ZIP code
+// decides. ZIPs that straddle neighborhoods are left out and stay "Los Angeles".
+const NEIGHBORHOODS: Record<string, Record<string, string[]>> = {
+  "Los Angeles, California": {
+    "Bel Air": ["90077"],
+    Brentwood: ["90049"],
+    "Canoga Park": ["91303", "91304"],
+    "Century City": ["90067"],
+    Chatsworth: ["91311"],
+    "Eagle Rock": ["90041"],
+    "Echo Park": ["90026"],
+    Encino: ["91316", "91436"],
+    "Granada Hills": ["91344"],
+    "Highland Park": ["90042"],
+    Hollywood: ["90028", "90038"],
+    "Hollywood Hills": ["90068"],
+    Koreatown: ["90005", "90010", "90020"],
+    "Los Feliz": ["90027"],
+    "Mar Vista": ["90066"],
+    "North Hollywood": ["91601", "91605", "91606"],
+    Northridge: ["91324", "91325", "91330"],
+    "Pacific Palisades": ["90272"],
+    Palms: ["90034"],
+    "Playa del Rey": ["90293"],
+    "Playa Vista": ["90094"],
+    "Porter Ranch": ["91326"],
+    Reseda: ["91335"],
+    "San Pedro": ["90731", "90732"],
+    "Sherman Oaks": ["91403", "91423"],
+    "Studio City": ["91604"],
+    Tarzana: ["91356"],
+    "Toluca Lake": ["91602"],
+    "Valley Village": ["91607"],
+    "Van Nuys": ["91401", "91405", "91406", "91411"],
+    "Venice Beach": ["90291"],
+    "West Hills": ["91307"],
+    Westchester: ["90045"],
+    Westwood: ["90024", "90095"],
+    Winnetka: ["91306"],
+    "Woodland Hills": ["91364", "91367"],
+  },
+  // Isla Vista shares its ZIP with part of Goleta. Both show as Isla Vista.
+  "Goleta, California": { "Isla Vista": ["93117", "93106"] },
 };
 
 const clean = (v: unknown) =>
@@ -43,7 +80,12 @@ function countryName(country: string) {
 }
 
 /** The text to show, or null if the phone didn't know where it was. */
-export function placeName(reported: { city?: unknown; state?: unknown; country?: unknown }) {
+export function placeName(reported: {
+  city?: unknown;
+  state?: unknown;
+  country?: unknown;
+  zip?: unknown;
+}) {
   const city = clean(reported.city);
   const country = countryName(clean(reported.country));
   let state = clean(reported.state);
@@ -64,7 +106,9 @@ export function placeName(reported: { city?: unknown; state?: unknown; country?:
   const both = city && area && (city !== area || inUS);
   const name = both ? `${city}, ${area}` : city || area;
   if (!name || name.length > MAX) return null;
-  return NEARBY[name] ?? name;
+  const zip = String(reported.zip ?? "").trim().slice(0, 5);
+  const local = Object.entries(NEIGHBORHOODS[name] ?? {}).find(([, zips]) => zips.includes(zip));
+  return local ? `${local[0]}, ${area}` : name;
 }
 
 /** Whether saved text is fit to show. */

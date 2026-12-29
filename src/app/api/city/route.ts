@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 import { CITY_TAG, saveCity, savedCity } from "@/lib/city";
 import { placeName } from "@/lib/places";
 
-// Josh's iPhone Shortcut posts { city, state, country } here a few times a day,
+// Josh's iPhone Shortcut posts { city, state, country, zip } here a few times a day,
 // with CITY_KEY as a bearer token. Coordinates are never sent.
 
 const hash = (v: string) => createHash("sha256").update(v).digest();
