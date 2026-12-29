@@ -20,12 +20,19 @@ function allowed(request: Request) {
 export async function POST(request: Request) {
   if (!allowed(request)) return Response.json({ error: "Wrong key" }, { status: 401 });
 
+  // Field names typed on a phone pick up capitals and trailing spaces, so ignore both.
   const body = await request.json().catch(() => null);
-  const shown = placeName(body ?? {});
-  if (!shown) return Response.json({ result: "No city received, so nothing changed" });
+  const received = Object.fromEntries(
+    Object.entries(body ?? {}).map(([k, v]) => [k.trim().toLowerCase(), v]),
+  );
+  // Sent back so a wrong or empty field shows up in the Shortcut itself.
+  const reply = (result: string) => Response.json({ result, received });
 
-  if ((await savedCity()) === shown) return Response.json({ result: `Already ${shown}` });
+  const shown = placeName(received);
+  if (!shown) return reply("No city received, so nothing changed");
+
+  if ((await savedCity()) === shown) return reply(`Already ${shown}`);
   await saveCity(shown);
   revalidateTag(CITY_TAG, { expire: 0 });
-  return Response.json({ result: `Now ${shown}` });
+  return reply(`Now ${shown}`);
 }
