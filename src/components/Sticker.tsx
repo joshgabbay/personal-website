@@ -12,6 +12,7 @@ import { makePeelable } from "./peel";
 type Name =
   | "abercrombie"
   | "boring-stuff"
+  | "coyote"
   | "good-story"
   | "lifeguard"
   | "rocket"

@@ -104,7 +104,10 @@ export default function Home() {
           UC Santa Barbara, BA in Economics and Accounting (Sep 2025 to Jun
           2029)
         </li>
-        <li>Calabasas High School (Aug 2022 to Jun 2025)</li>
+        <li>
+          Calabasas High School (Aug 2022 to Jun 2025)
+          <Sticker name="coyote" at="end" size={54} tilt={-5} />
+        </li>
         <li>Milken Community School (Aug 2021 to Jun 2022)</li>
       </ul>
 
