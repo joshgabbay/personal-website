@@ -18,52 +18,94 @@ a { color: #00e; }
 a:visited { color: #551a8b; }
 
 /* Stickers take no space in the text, so nothing on the page moves for them.
-   The peel: the front is cut off along a slanted fold line, and the cut piece is
-   mirrored back over the fold as blank paper. Animating --peel moves the
-   fold; below zero the fold is off the artwork, so the sticker lies flat. */
+   The peel: the front is cut off along a fold line, and the cut piece is mirrored
+   back over the fold as blank paper. --peel (0 to 100) is how deep the fold is,
+   below zero it lies flat; --turn is the side it comes from. peel.ts drives both. */
 @property --peel {
-  syntax: "<percentage>";
+  syntax: "<number>";
   inherits: true;
-  initial-value: -3%;
+  initial-value: -3;
 }
+html { overflow-x: clip; } /* a sticker held at the edge must not widen the page */
 li { position: relative; }
-.sticker { user-select: none; }
+.sticker { --base: 1; user-select: none; -webkit-user-select: none; }
 .sticker-start { position: absolute; left: -19px; top: 12px; }
-@media (max-width: 640px) { .sticker-start { left: -17px; scale: 0.85; } }
 .sticker-end { position: relative; display: inline-block; left: 9px; vertical-align: 5px; }
-.sticker-box {
-  --peel: -3%;
-  --fold: calc(var(--edge) + var(--peel));
+@media (max-width: 640px) {
+  .sticker-start { --base: 0.85; left: -17px; }
+}
+.sticker-box, .sticker-ghost {
   position: absolute;
-  z-index: 1;
   left: calc(var(--size) / -2);
   top: calc(var(--size) / -2);
   width: var(--size);
   height: var(--size);
-  rotate: var(--tilt);
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.45));
-  transition: --peel 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
-  pointer-events: none; /* never block a tap on a link underneath */
 }
-.sticker-front, .sticker-back, .sticker-back > span { position: absolute; inset: 0; }
+.sticker-box {
+  --peel: -3;
+  --turn: 35deg;
+  --edge: 0; /* where the artwork starts on that side, in % */
+  --lift: 0; /* 0 on the page, 1 in the air */
+  --swing: 0deg;
+  --fold: calc(var(--edge) + var(--peel));
+  z-index: 1;
+  rotate: calc(var(--tilt) + var(--swing));
+  scale: calc(var(--base) * (1 + 0.18 * var(--lift)));
+  filter: drop-shadow(
+    0 calc(1px + 11px * var(--lift)) calc(1.5px + 8px * var(--lift))
+    rgb(0 0 0 / calc(0.45 - 0.2 * var(--lift)))
+  );
+  transition: --peel 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
+  cursor: grab;
+  touch-action: none; /* a finger on a sticker peels it instead of scrolling */
+  -webkit-touch-callout: none;
+}
+.sticker-box:is([data-state="tug"], [data-state="held"], [data-state="down"]) {
+  transition: none;
+  cursor: grabbing;
+}
+.sticker-front, .sticker-flap, .sticker-back, .sticker-back > span { position: absolute; inset: 0; }
 .sticker-front {
   rotate: var(--turn);
-  clip-path: inset(var(--fold) -50% -50%);
+  clip-path: inset(calc(var(--fold) * 1%) -50% -50%);
 }
-.sticker-front img { display: block; rotate: calc(-1 * var(--turn)); }
+.sticker-front img { display: block; width: 100%; height: 100%; rotate: calc(-1 * var(--turn)); }
+.sticker-flap { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3)); }
 .sticker-back {
-  transform: rotate(var(--turn)) translateY(calc(2 * var(--fold) - 100%)) scaleY(-1);
-  clip-path: inset(-50% -50% calc(100% - var(--fold)));
+  transform: rotate(var(--turn)) translateY(calc(var(--fold) * 2% - 100%)) scaleY(-1);
+  clip-path: inset(-50% -50% calc(100% - var(--fold) * 1%));
 }
 .sticker-back > span {
+  /* Shaded at the fold; evens out in the air, where there is no fold. */
+  --dark: calc(180 + 62 * var(--lift));
+  --light: calc(255 - 9 * var(--lift));
+  --mid: calc(236 + 6 * var(--lift));
+  --crease: calc(50% + var(--size) * (0.5 - var(--fold) / 100));
   rotate: calc(-1 * var(--turn));
-  background: linear-gradient(var(--turn), #c6c6c6 calc(100% - var(--fold)), #f4f4f4 calc(114% - var(--fold)));
+  background: linear-gradient(
+    var(--turn),
+    rgb(var(--dark) var(--dark) var(--dark)) var(--crease),
+    rgb(var(--light) var(--light) var(--light)) calc(var(--crease) + var(--size) * 0.12),
+    rgb(var(--mid) var(--mid) var(--mid)) calc(var(--crease) + var(--size) * 0.5)
+  );
   -webkit-mask: var(--art) center / 100% 100%;
   mask: var(--art) center / 100% 100%;
 }
+/* The faint mark left where a sticker was, so it can be put back. */
+.sticker-ghost {
+  rotate: var(--tilt);
+  scale: var(--base);
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  -webkit-mask: var(--art) center / 100% 100%;
+  mask: var(--art) center / 100% 100%;
+}
+.sticker[data-away="yes"] .sticker-ghost { opacity: 0.06; }
+.sticker[data-near="yes"] .sticker-ghost { opacity: 0.16; }
 @media (hover: hover) {
-  .sticker-box { pointer-events: auto; }
-  .sticker-box:hover { --peel: 24%; }
+  .sticker-box:hover:not([data-state="stuck"]) { --peel: 24; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker-box { transition: none; }

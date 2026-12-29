@@ -71,6 +71,7 @@ export default function Home() {
         <li>
           Founder, <a href="https://calabasasguards.com">Calabasas Guards</a>{" "}
           (Jun 2025 to Sep 2026)
+          <Sticker name="lifeguard" at="end" size={36} tilt={-10} />
         </li>
         <li>
           Intern, <a href="https://www.majorproperties.com/">Major Properties</a>{" "}

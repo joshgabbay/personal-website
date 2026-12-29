@@ -1,20 +1,22 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
+"use client";
 
-// Little stickers for the home page. They lie flat, and a corner peels back on hover.
-// Images live in public/stickers: 192x192 PNGs with the white paper edge baked in.
+import Image from "next/image";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { makePeelable } from "./peel";
+
+// Little stickers for the home page. Visitors can peel one off, carry it around and
+// stick it down anywhere (see peel.ts). A sticker is part of the line it is written
+// in, so it moves along when lines are added or removed above it.
 //
-// peel: which top corner curls, picked so it never hides the important part.
-// edge: how far in from the box edge (in %) the artwork starts, measured toward
-// that corner, so every sticker curls by the same amount.
-const STICKERS = {
-  "boring-stuff": { peel: "right", edge: 2 },
-  "good-story": { peel: "right", edge: 17 },
-  ucsb: { peel: "right", edge: 11 },
-  abercrombie: { peel: "right", edge: 2 },
-  swimmer: { peel: "right", edge: 23 },
-  rocket: { peel: "left", edge: 9 },
-};
+// Images live in public/stickers: 192x192 PNGs with the white paper edge baked in.
+type Name =
+  | "abercrombie"
+  | "boring-stuff"
+  | "good-story"
+  | "lifeguard"
+  | "rocket"
+  | "swimmer"
+  | "ucsb";
 
 export default function Sticker({
   name,
@@ -22,7 +24,7 @@ export default function Sticker({
   size = 40,
   tilt = 0,
 }: {
-  name: keyof typeof STICKERS;
+  name: Name;
   /** Over the bullet, or over the end of the line. */
   at: "start" | "end";
   /** Width and height in px. */
@@ -30,23 +32,28 @@ export default function Sticker({
   /** Degrees of rotation. */
   tilt?: number;
 }) {
+  const box = useRef<HTMLSpanElement>(null);
   const src = `/stickers/${name}.png`;
+
+  useEffect(() => makePeelable(box.current!, tilt), [tilt]);
+
   const vars = {
     "--size": `${size}px`,
     "--tilt": `${tilt}deg`,
-    "--turn": STICKERS[name].peel === "left" ? "-35deg" : "35deg",
-    "--edge": `${STICKERS[name].edge}%`,
     "--art": `url(${src})`,
   } as CSSProperties;
 
   return (
     <span className={`sticker sticker-${at}`} style={vars} aria-hidden="true">
-      <span className="sticker-box">
+      <span className="sticker-ghost" />
+      <span className="sticker-box" ref={box}>
         <span className="sticker-front">
-          <Image src={src} alt="" width={size} height={size} unoptimized />
+          <Image src={src} alt="" width={size} height={size} draggable={false} unoptimized />
         </span>
-        <span className="sticker-back">
-          <span />
+        <span className="sticker-flap">
+          <span className="sticker-back">
+            <span />
+          </span>
         </span>
       </span>
     </span>
