@@ -83,10 +83,6 @@ export default async function Home() {
           (Jun 2026 to Jul 2026)
         </li>
         <li>
-          Co-Founder, <a href="https://ortegaeats.com">Ortega Eats</a> (Apr
-          2026 to May 2026)
-        </li>
-        <li>
           Lifeguard, <a href="https://www.cityofcalabasas.com/">City of Calabasas</a>{" "}
           (May 2024 to Sep 2025)
         </li>
