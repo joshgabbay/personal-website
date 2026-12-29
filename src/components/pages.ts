@@ -22,7 +22,8 @@ const PAGES: Record<string, Page> = {
   "concept-first.vercel.app": { icon: "concept-first.svg", blocked: "off-site", shot: "concept-first" },
   "nasa-suits.vercel.app": { icon: "nasa-suits.svg" },
   "payrun-kit.vercel.app": { icon: "payrun-kit.svg", blocked: "off-site", shot: "payrun-kit" },
-  "course-manager-delta.vercel.app": { icon: "course-manager.svg", blocked: "off-site", shot: "course-manager" },
+  // Becomes "off-site" once course-manager PR 147 (merged) is deployed.
+  "course-manager-delta.vercel.app": { icon: "course-manager.svg", blocked: true, shot: "course-manager" },
   "deal-clerk-demo.vercel.app": { icon: "deal-clerk.svg", blocked: "off-site", shot: "deal-clerk" },
   "ortegaeats.com": { icon: "ortegaeats.png" },
   "subleaseiv.com": { icon: "subleaseiv.png" },
