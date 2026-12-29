@@ -1,6 +1,6 @@
 import { get, put } from "@vercel/blob";
 import { unstable_cache } from "next/cache";
-import { FALLBACK, isShown } from "./places";
+import { FALLBACK, isPlace } from "./places";
 
 // Where Josh is, as one line of text in a private Vercel Blob store. Each save replaces
 // the last, so there is no history. His phone sends it to /api/city.
@@ -13,7 +13,7 @@ export async function savedCity() {
   const file = await get(FILE, { access: "private", useCache: false });
   if (!file?.stream) return null;
   const text = await new Response(file.stream).text();
-  return isShown(text) ? text : null;
+  return isPlace(text) ? text : null;
 }
 
 export async function saveCity(shown: string) {
