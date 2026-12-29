@@ -59,6 +59,7 @@ public/
 
 ## Key Patterns
 - Sections: hero, projects, about, contact (tracked via scroll position)
+- Home page is plain (page.tsx + plain.css). On wide screens links open as tabs in Browser.tsx; per-site behaviour is in pages.ts
 - 3D canvas persists across sections, scene swaps based on scroll
 - Heavy use of dynamic imports with `ssr: false` for browser-only components
 - Scroll velocity tracked for animation intensity
