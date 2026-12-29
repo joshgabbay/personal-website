@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { hostOf, pageFor } from "./pages";
+import { hostOf, isBlocked, pageFor } from "./pages";
 
 // The browser window beside the text on wide screens. Every link on the page opens
 // in it as a tab, and tabs stay loaded so going back to one is instant. Below the
@@ -95,7 +95,7 @@ export default function Browser({ first }: { first: { url: string; title: string
 
       {current && (
         <div className="browser-bar">
-          <button aria-label="Reload" title="Reload" onClick={reload} disabled={pageFor(current.url).blocked}>
+          <button aria-label="Reload" title="Reload" onClick={reload} disabled={wide && isBlocked(pageFor(current.url))}>
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path d="M13 8a5 5 0 1 1-1.5-3.5M13 2v3h-3" />
             </svg>
@@ -111,13 +111,17 @@ export default function Browser({ first }: { first: { url: string; title: string
         {!current && <p className="browser-empty">Click any link on the left and it opens here.</p>}
         {wide &&
           tabs.map((t) => {
-            const { blocked, shot, embed } = pageFor(t.url);
-            if (blocked)
+            const page = pageFor(t.url);
+            const { blocked, shot, embed } = page;
+            if (isBlocked(page))
               return (
                 <div className="browser-card" key={t.url} hidden={t.url !== shown}>
                   {shot && <Image src={`/pages/${shot}.webp`} alt="" width={1200} height={912} unoptimized />}
                   <p>
-                    {hostOf(t.url)} can&rsquo;t be shown inside another page.{" "}
+                    {hostOf(t.url)}{" "}
+                    {blocked === "off-site"
+                      ? "loads live here on jgabbay.com, not on this preview."
+                      : "can\u2019t be shown inside another page."}{" "}
                     <a href={t.url} target="_blank" rel="noopener">
                       Open {t.title} in a new tab
                     </a>
