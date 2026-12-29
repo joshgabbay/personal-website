@@ -52,6 +52,7 @@ export default async function Home() {
           <a href="https://ortegaeats.com">OrtegaEats</a> (Apr 2026)
         </li>
         <li>
+          <Sticker name="sublease-iv" at="start" size={42} tilt={-8} />
           <a href="https://subleaseiv.com">Sublease IV</a> (Mar 2026)
         </li>
       </ul>

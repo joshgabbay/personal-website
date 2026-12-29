@@ -16,6 +16,7 @@ type Name =
   | "good-story"
   | "lifeguard"
   | "rocket"
+  | "sublease-iv"
   | "swimmer"
   | "ucsb";
 
